@@ -1,62 +1,255 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="El mundo de los guerreros. Construye tu leyenda y demuestra tu poder.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="GUERRA DE TITANES">
-<meta property="og:description" content="El mundo de los guerreros.">
-<meta property="og:image" content="https://us885.github.io/guerra-de-titanes-web/portada%281%29.png">
-<meta property="og:url" content="https://us885.github.io/guerra-de-titanes-web/">
-<title>Guerra de Titanes | Página Oficial</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #100d08;
-  color: #f5dfaa;
-  font-family: Georgia, serif;
-  text-align: center;
-}
-header { padding: 30px 16px; }
-h1, h2 { color: #e9c46a; }
-.subtitulo { color: #d8c9a5; }
-.portada {
-  display: block;
-  width: 94%;
-  max-width: 900px;
-  margin: 18px auto;
-  border: 2px solid #b58b36;
-  border-radius: 12px;
-}
-.contenido { padding: 20px 16px 45px; }
-p { line-height: 1.7; }
-a {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 14px 22px;
-  background: #b58b36;
-  color: #100d08;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 7px;
-}
-footer { padding: 18px; color: #a99b7b; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="Guerra de Titanes: entra en un universo de fantasía medieval, descubre sus sistemas y comienza tu propia leyenda.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GUERRA DE TITANES | El mundo de los guerreros">
+  <meta property="og:description" content="Descubre el universo, los sistemas de juego y cómo comenzar tu aventura en Guerra de Titanes.">
+  <meta property="og:image" content="https://us885.github.io/guerra-de-titanes-web/portada%281%29.png">
+  <meta property="og:url" content="https://us885.github.io/guerra-de-titanes-web/">
+  <title>Guerra de Titanes | El mundo de los guerreros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --panel: #121214;
+      --panel-soft: #171719;
+      --gold: #c6a15b;
+      --gold-light: #e7cc91;
+      --text: #eee9df;
+      --muted: #aaa49a;
+      --line: rgba(198,161,91,.24);
+      --width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Manrope, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--width), calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,11,12,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: Cinzel, Georgia, serif; font-weight: 800; letter-spacing: .12em; color: var(--gold-light); text-decoration: none; white-space: nowrap; font-size: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 23px; }
+    .nav-links a { color: #c8c2b8; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links .nav-cta { color: var(--bg); background: var(--gold); padding: 10px 15px; border-radius: 2px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--gold-light); padding: 8px 11px; font-size: 19px; }
+    .hero {
+      min-height: 650px; display: grid; place-items: center; text-align: center;
+      position: relative; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at 50% 35%, rgba(112,82,37,.22), transparent 55%), linear-gradient(180deg,#11100e 0%,#0b0b0c 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(198,161,91,.12); pointer-events: none; z-index: -1; }
+    .hero::after { inset: 34px; border-color: rgba(198,161,91,.07); }
+    .hero-inner { width: min(900px, calc(100% - 54px)); padding: 76px 0 84px; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .32em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Cinzel, Georgia, serif; line-height: 1.25; }
+    h1 { color: var(--gold-light); font-size: clamp(36px, 7vw, 68px); letter-spacing: .055em; margin: 17px 0 12px; text-shadow: 0 5px 30px rgba(0,0,0,.65); }
+    .hero-sub { color: #d0c8ba; font-family: Cinzel, Georgia, serif; font-size: clamp(14px, 2vw, 19px); letter-spacing: .18em; }
+    .hero-copy { color: var(--muted); max-width: 620px; margin: 22px auto 28px; font-size: 15px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 23px; border: 1px solid var(--gold); background: var(--gold); color: #11100e; text-decoration: none; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: .2s; }
+    .btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--gold-light); }
+    .btn-outline:hover { color: #11100e; }
+    .cover-frame { max-width: 850px; margin: 42px auto 0; padding: 7px; border: 1px solid rgba(198,161,91,.45); background: rgba(0,0,0,.28); box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+    .cover-frame img { display: block; width: 100%; height: auto; }
+    section { padding: 94px 0; }
+    .section-head { max-width: 700px; margin: 0 auto 43px; text-align: center; }
+    .section-head h2 { color: var(--gold-light); font-size: clamp(27px, 4vw, 39px); margin: 10px 0 13px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 14px; }
+    .rule { width: 58px; height: 2px; background: var(--gold); margin: 19px auto 0; }
+    .story { background: #101012; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+    .story-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center; }
+    .story h2 { color: var(--gold-light); font-size: clamp(28px, 4vw, 40px); margin: 10px 0 18px; }
+    .story p { color: var(--muted); font-size: 14px; }
+    .story-mark { min-height: 290px; display: grid; place-items: center; border: 1px solid var(--line); background: radial-gradient(circle, rgba(198,161,91,.12), transparent 62%), #0b0b0c; text-align: center; padding: 30px; }
+    .story-mark strong { display: block; font-family: Cinzel, Georgia, serif; color: var(--gold-light); font-size: clamp(25px, 4vw, 40px); letter-spacing: .1em; }
+    .story-mark span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .24em; margin-top: 12px; text-transform: uppercase; }
+    .systems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .system-card { min-height: 190px; padding: 25px 21px; background: linear-gradient(145deg,#171719,#101012); border: 1px solid var(--line); transition: transform .2s,border-color .2s,background .2s; }
+    .system-card:hover { transform: translateY(-4px); border-color: rgba(231,204,145,.65); background: #191817; }
+    .system-number { color: var(--gold); font-size: 11px; letter-spacing: .2em; font-weight: 800; }
+    .system-card h3 { color: var(--gold-light); font-size: 17px; margin: 13px 0 9px; }
+    .system-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .start { background: #101012; border-block: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .step { padding: 27px; border: 1px solid var(--line); background: var(--panel); }
+    .step-num { font-family: Cinzel, Georgia, serif; color: var(--gold); font-size: 28px; }
+    .step h3 { color: var(--gold-light); font-size: 17px; margin: 8px 0; }
+    .step p { color: var(--muted); font-size: 13px; margin: 0; }
+    code { color: var(--gold-light); background: #080809; border: 1px solid rgba(198,161,91,.2); padding: 3px 7px; font-family: ui-monospace,monospace; font-size: 12px; }
+    .command-note { color: var(--muted); text-align: center; font-size: 12px; margin-top: 22px; }
+    .community { text-align: center; background: radial-gradient(ellipse at center,rgba(112,82,37,.13),transparent 65%); }
+    .community-panel { max-width: 760px; margin: 0 auto; padding: 52px 28px; border: 1px solid var(--line); background: rgba(18,18,20,.8); }
+    .community-panel h2 { color: var(--gold-light); font-size: clamp(27px,4vw,38px); margin: 12px 0; }
+    .community-panel p { color: var(--muted); font-size: 14px; margin: 0 auto 23px; max-width: 540px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #817b72; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .footer-inner a { color: var(--gold); text-decoration: none; }
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 18px 22px 22px; background: #0d0d0e; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; }
+      .nav-links .nav-cta { text-align: center; margin-top: 8px; }
+      .systems { grid-template-columns: repeat(2,1fr); }
+      .story-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, var(--width)); }
+      .hero { min-height: auto; }
+      .hero-inner { padding: 66px 0 58px; }
+      .hero::before { inset: 12px; }
+      .hero::after { inset: 20px; }
+      section { padding: 70px 0; }
+      .systems, .steps { grid-template-columns: 1fr; }
+      .system-card { min-height: 0; }
+      .cover-frame { margin-top: 30px; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>꧁༺ GUERRA DE TITANES ༻꧂</h1>
-<div class="subtitulo">『 El mundo de los guerreros 』</div>
-</header>
-<img class="portada" src="portada(1).png" alt="Guerra de Titanes">
-<main class="contenido">
-<h2>TU LEYENDA COMIENZA AQUÍ</h2>
-<p>Construye tu leyenda, conviértete en un gran guerrero y demuestra tu poder.</p>
-<h2>¡ÚNETE A NUESTRA COMUNIDAD!</h2>
-<a href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e">CANAL OFICIAL</a>
-</main>
-<footer>Guerra de Titanes · Página Oficial</footer>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">GUERRA DE TITANES</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#universo">Universo</a>
+        <a href="#sistemas">Sistemas</a>
+        <a href="#comenzar">Cómo comenzar</a>
+        <a href="#comunidad">Comunidad</a>
+        <a class="nav-cta" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Canal oficial</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Un universo · Tu propia leyenda</div>
+        <h1>GUERRA DE TITANES</h1>
+        <div class="hero-sub">EL MUNDO DE LOS GUERREROS</div>
+        <p class="hero-copy">Adéntrate en un mundo de fantasía medieval. Descubre sus sistemas, desarrolla tu personaje y escribe tu propio camino.</p>
+        <div class="actions">
+          <a class="btn" href="#comenzar">Comenzar aventura</a>
+          <a class="btn btn-outline" href="#universo">Descubrir el universo</a>
+        </div>
+        <div class="cover-frame">
+          <img src="portada(1).png" alt="Ilustración oficial de Guerra de Titanes" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="universo">
+      <div class="wrap story-grid">
+        <div>
+          <div class="eyebrow">El universo</div>
+          <h2>Tu historia está por escribirse.</h2>
+          <p>Guerra de Titanes es una aventura de rol ambientada en un universo de fantasía medieval. Cada jugador puede crear su identidad, explorar los distintos sistemas del juego y avanzar a su propio ritmo.</p>
+          <p>Este es el punto de partida. Recorre las secciones, conoce las posibilidades y prepárate para formar parte de la comunidad.</p>
+          <a class="btn btn-outline" href="#sistemas">Explorar sistemas</a>
+        </div>
+        <div class="story-mark">
+          <div><strong>FORJA TU<br>LEYENDA</strong><span>Guerra de Titanes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sistemas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">El juego</div>
+          <h2>Ocho pilares de aventura</h2>
+          <p>Conoce las principales áreas que forman parte de Guerra de Titanes.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="systems">
+          <article class="system-card"><div class="system-number">01 / BASE</div><h3>Principal</h3><p>Encuentra los comandos generales y las opciones esenciales para orientarte.</p></article>
+          <article class="system-card"><div class="system-number">02 / IDENTIDAD</div><h3>Personaje</h3><p>Registra tu personaje, consulta tu perfil y administra tu inventario y equipo.</p></article>
+          <article class="system-card"><div class="system-number">03 / DESAFÍO</div><h3>Combate</h3><p>Accede a los comandos relacionados con los enfrentamientos y los desafíos.</p></article>
+          <article class="system-card"><div class="system-number">04 / RECOLECCIÓN</div><h3>Recursos</h3><p>Consulta las opciones dedicadas a los recursos y su gestión dentro del juego.</p></article>
+          <article class="system-card"><div class="system-number">05 / INTERCAMBIO</div><h3>Economía</h3><p>Explora las funciones vinculadas a la economía y la administración de bienes.</p></article>
+          <article class="system-card"><div class="system-number">06 / COMUNIDAD</div><h3>Gremios</h3><p>Descubre el apartado dedicado a la organización y participación en gremios.</p></article>
+          <article class="system-card"><div class="system-number">07 / PROGRESO</div><h3>Misiones</h3><p>Consulta misiones, logros e historias para seguir tu recorrido.</p></article>
+          <article class="system-card"><div class="system-number">08 / SOPORTE</div><h3>Administración</h3><p>Encuentra las opciones de reportes y las herramientas de administración.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="start" id="comenzar">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Primeros pasos</div>
+          <h2>Comienza tu aventura</h2>
+          <p>Si acabas de llegar, sigue esta pequeña guía para orientarte.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">I</div><h3>Entra al juego</h3><p>Abre el chat del bot de Guerra de Titanes en WhatsApp.</p></article>
+          <article class="step"><div class="step-num">II</div><h3>Consulta el menú</h3><p>Escribe <code>.menu</code> para ver las categorías y los comandos disponibles.</p></article>
+          <article class="step"><div class="step-num">III</div><h3>Crea tu personaje</h3><p>Consulta la categoría Personaje y utiliza <code>.registro</code> para comenzar.</p></article>
+        </div>
+        <p class="command-note">Escribe los comandos en el chat del bot, respetando el prefijo indicado en el menú.</p>
+      </div>
+    </section>
+
+    <section class="community" id="comunidad">
+      <div class="wrap">
+        <div class="community-panel">
+          <div class="eyebrow">Forma parte del universo</div>
+          <h2>La comunidad te espera.</h2>
+          <p>Sigue el canal oficial de Guerra de Titanes para estar al tanto de las novedades y los anuncios del proyecto.</p>
+          <a class="btn" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Unirme al canal oficial</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Guerra de Titanes · Página oficial</span>
+      <a href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
-  </html>
+</html>
