@@ -24,3 +24,9 @@ h1{color:#e6ddcd;text-shadow:0 3px 18px rgba(0,0,0,.55)}
 .btn{background:#b99a66;color:#111214}
 .btn.alt{background:rgba(8,9,11,.45);border-color:rgba(185,154,102,.48);color:#dfd3bd}
 footer{border-top-color:rgba(185,154,102,.22);color:#b6b2aa;background:rgba(8,9,11,.65)}
+
+/* Ilustraciones de categoría */
+.category-banner{display:block;width:100%;max-height:310px;object-fit:cover;margin:22px 0 28px;border:1px solid rgba(185,154,102,.42);box-shadow:0 12px 34px rgba(0,0,0,.38)}
+.menu-card .menu-art{width:104px;height:92px;flex:0 0 104px;object-fit:cover;border:1px solid rgba(185,154,102,.42);filter:saturate(.82);transition:transform .25s,filter .25s}
+.menu-card:hover .menu-art{transform:scale(1.035);filter:saturate(1)}
+@media(max-width:620px){.menu-card .menu-art{width:82px;height:82px;flex-basis:82px}.category-banner{max-height:220px}}
