@@ -83,6 +83,28 @@
     .section-head h2 { color: var(--gold-light); font-size: clamp(27px, 4vw, 39px); margin: 10px 0 13px; }
     .section-head p { color: var(--muted); margin: 0; font-size: 14px; }
     .rule { width: 58px; height: 2px; background: var(--gold); margin: 19px auto 0; }
+    .proof-strip { background: #0e0e10; border-bottom: 1px solid var(--line); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .proof-item { text-align: center; padding: 25px 12px; border-right: 1px solid var(--line); }
+    .proof-item:last-child { border-right: 0; }
+    .proof-item strong { display: block; color: var(--gold-light); font: 700 19px Cinzel,Georgia,serif; letter-spacing: .06em; }
+    .proof-item span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
+    .demo { background: #0d0d0f; border-block: 1px solid var(--line); }
+    .demo-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; align-items: center; }
+    .demo-copy h2 { color: var(--gold-light); font-size: clamp(27px,4vw,38px); margin: 10px 0 14px; }
+    .demo-copy p { color: var(--muted); font-size: 14px; }
+    .chat-window { max-width: 560px; width: 100%; margin: auto; border: 1px solid var(--line); background: #111719; box-shadow: 0 18px 55px rgba(0,0,0,.3); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 15px 18px; background: #171c1d; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .chat-emblem { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-light); font-family: Cinzel,serif; }
+    .chat-head strong { display: block; color: #eee9df; font-size: 12px; }
+    .chat-head span { color: #a6b7a2; font-size: 10px; }
+    .chat-body { padding: 20px; }
+    .chat-bubble { max-width: 95%; padding: 17px; background: #202827; border: 1px solid rgba(255,255,255,.06); color: #e8e5dc; font-size: 12px; }
+    .chat-bubble p { margin: 0 0 12px; }
+    .chat-bubble ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chat-bubble li { padding: 7px 9px; border: 1px solid rgba(198,161,91,.2); color: #dfc78f; font-size: 11px; }
+    .chat-time { display: block; text-align: right; color: #9da49d; font-size: 9px; margin-top: 9px; }
+    .chat-command { margin: 14px 0 0 auto; width: fit-content; padding: 9px 13px; background: #26372d; color: #e9eee5; font-size: 11px; }
     .story { background: #101012; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
     .story-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center; }
     .story h2 { color: var(--gold-light); font-size: clamp(28px, 4vw, 40px); margin: 10px 0 18px; }
@@ -118,6 +140,7 @@
       .nav-links a { padding: 12px 0; }
       .nav-links .nav-cta { text-align: center; margin-top: 8px; }
       .systems { grid-template-columns: repeat(2,1fr); }
+      .demo-grid { grid-template-columns: 1fr; gap: 28px; }
       .story-grid { grid-template-columns: 1fr; gap: 28px; }
     }
     @media (max-width: 560px) {
@@ -128,6 +151,10 @@
       .hero::after { inset: 20px; }
       section { padding: 70px 0; }
       .systems, .steps { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: repeat(2,1fr); }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .chat-bubble ul { grid-template-columns: 1fr 1fr; }
       .system-card { min-height: 0; }
       .cover-frame { margin-top: 30px; }
       .footer-inner { justify-content: center; text-align: center; }
@@ -146,6 +173,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
         <a href="#universo">Universo</a>
         <a href="#sistemas">Sistemas</a>
+        <a href="#demostracion">Así funciona</a>
         <a href="#comenzar">Cómo comenzar</a>
         <a href="#comunidad">Comunidad</a>
         <a class="nav-cta" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Canal oficial</a>
@@ -181,6 +209,43 @@
         </div>
         <div class="story-mark">
           <div><strong>FORJA TU<br>LEYENDA</strong><span>Guerra de Titanes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Características del juego">
+      <div class="wrap proof-grid">
+        <div class="proof-item"><strong>WhatsApp</strong><span>Plataforma del juego</span></div>
+        <div class="proof-item"><strong>08</strong><span>Sistemas principales</span></div>
+        <div class="proof-item"><strong>.menu</strong><span>Acceso al menú</span></div>
+        <div class="proof-item"><strong>Tu historia</strong><span>Tu propio recorrido</span></div>
+      </div>
+    </section>
+
+    <section class="demo" id="demostracion">
+      <div class="wrap demo-grid">
+        <div class="demo-copy">
+          <div class="eyebrow">Así funciona</div>
+          <h2>Todo comienza en WhatsApp.</h2>
+          <p>Consulta el menú del bot para descubrir las categorías y encontrar los comandos disponibles. Cada apartado reúne herramientas de una parte distinta del juego.</p>
+          <p>Empieza con <code>.menu</code> y después entra en la categoría que quieras explorar.</p>
+          <a class="btn btn-outline" href="#comenzar">Ver primeros pasos</a>
+        </div>
+        <div class="chat-window" aria-label="Ejemplo ilustrativo del menú de Guerra de Titanes">
+          <div class="chat-head"><div class="chat-emblem">GT</div><div><strong>Guerra de Titanes</strong><span>Ejemplo de navegación · WhatsApp</span></div></div>
+          <div class="chat-body">
+            <div class="chat-bubble">
+              <p><strong>GUERRA DE TITANES</strong><br>Elige una categoría para consultar sus comandos:</p>
+              <ul>
+                <li>⚔ Principal</li><li>♜ Personaje</li>
+                <li>⚔ Combate</li><li>⛧ Recursos</li>
+                <li>◈ Economía</li><li>♜ Gremios</li>
+                <li>❖ Misiones</li><li>♛ Administración</li>
+              </ul>
+              <span class="chat-time">Vista ilustrativa</span>
+            </div>
+            <div class="chat-command">.menu</div>
+          </div>
         </div>
       </div>
     </section>
