@@ -1,0 +1,72 @@
+name: Incorporar imágenes aprobadas
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/incorporar-imagenes.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extraer-imagenes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Extraer y validar las seis imágenes
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          archive = Path("guerra-titanes-seis-imagenes-aprobadas.zip")
+          expected = [
+              "personajes-guerrero-legendario.jpg",
+              "combate-campo-de-batalla.jpg",
+              "recursos-forja-legendaria.jpg",
+              "economia-mercado-medieval.jpg",
+              "gremios-fortaleza-del-gremio.jpg",
+              "misiones-tablon-de-misiones.jpg",
+          ]
+          if not archive.is_file():
+              raise SystemExit("No se encontró el ZIP aprobado.")
+
+          with ZipFile(archive) as z:
+              names = {Path(n).name for n in z.namelist() if not n.endswith("/")}
+              missing = [name for name in expected if name not in names]
+              if missing:
+                  raise SystemExit("Faltan imágenes en el ZIP: " + ", ".join(missing))
+
+              out = Path("assets")
+              out.mkdir(exist_ok=True)
+              for name in expected:
+                  matches = [n for n in z.namelist() if Path(n).name == name and not n.endswith("/")]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Entrada duplicada o ambigua: {name}")
+                  info = z.getinfo(matches[0])
+                  if info.file_size == 0:
+                      raise SystemExit(f"Imagen vacía: {name}")
+                  target = out / name
+                  with z.open(info) as src, target.open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
+                  if target.read_bytes()[:2] != b"\\xff\\xd8":
+                      raise SystemExit(f"El archivo no parece JPEG válido: {name}")
+                  print(f"Preparada: {target} ({target.stat().st_size} bytes)")
+          PY
+
+      - name: Guardar las imágenes en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/personajes-guerrero-legendario.jpg assets/combate-campo-de-batalla.jpg assets/recursos-forja-legendaria.jpg assets/economia-mercado-medieval.jpg assets/gremios-fortaleza-del-gremio.jpg assets/misiones-tablon-de-misiones.jpg
+          git commit -m "Añadir seis imágenes aprobadas a las categorías"
+          git push origin main
