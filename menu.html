@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<meta name="description" content="Menú principal del manual de Guerra de Titanes. Elige una categoría para abrir su catálogo de guías.">
+<title>Menú del juego | Guerra de Titanes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guia.css">
+<style>
+.menu-hero{padding:56px 0 42px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(5,6,8,.78),rgba(5,6,8,.52)),url("portada(1).png") center 42%/cover}
+.menu-hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0}
+.menu-hero p{max-width:680px;margin:0 auto;color:#c8c2b8}
+.menu-kicker{color:#c4a978;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:30px 0 18px}
+.menu-card{position:relative;display:flex;gap:18px;align-items:center;min-height:142px;padding:22px;text-decoration:none;border:1px solid rgba(185,154,102,.24);background:linear-gradient(115deg,rgba(31,32,34,.98),rgba(13,14,16,.98));transition:transform .18s,border-color .18s;overflow:hidden}
+.menu-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#927b56}
+.menu-card:hover{transform:translateY(-3px);border-color:#b99a66}
+.menu-number{flex:0 0 54px;height:54px;display:grid;place-items:center;border:1px solid rgba(185,154,102,.35);color:#cbb58d;font:600 18px Cinzel,Georgia,serif}
+.menu-card h2{margin:0 0 6px;font:600 18px Cinzel,Georgia,serif;color:#dfd3bd}
+.menu-card p{margin:0;color:#bdb8ae;font-size:12px;line-height:1.6}
+.menu-open{display:block;margin-top:10px;color:#c4a978;font-size:9px;font-weight:800;letter-spacing:.15em}
+.menu-foot{margin:20px 0 0;padding:18px;border:1px solid rgba(185,154,102,.18);background:rgba(10,11,13,.7);color:#b6b2aa;font-size:12px}
+@media(max-width:620px){.menu-grid{grid-template-columns:1fr}.menu-card{min-height:120px;padding:18px}.menu-hero{padding:44px 0 34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="index.html">GUERRA DE TITANES</a><nav><a href="index.html">Inicio</a>　<a href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener">Canal oficial</a></nav></div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> / Menú principal</div>
+<section class="menu-hero"><div class="menu-kicker">Biblioteca oficial · Selecciona un destino</div><h1>MENÚ PRINCIPAL</h1><p>Elige una categoría para entrar en su catálogo independiente. Dentro encontrarás subapartados y, al abrirlos, sus propias páginas con instrucciones.</p></section>
+<section class="section">
+<div class="menu-kicker">Ocho caminos de aprendizaje</div>
+<div class="menu-grid">
+<a class="menu-card" href="principal.html"><span class="menu-number">01</span><span><h2>Principal</h2><p>Primeros pasos, menú general, ayuda y normas.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="personaje.html"><span class="menu-number">02</span><span><h2>Personaje</h2><p>Registro, perfil, progreso, inventario y equipamiento.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="combate.html"><span class="menu-number">03</span><span><h2>Combate</h2><p>Atacar, curarse, monstruos, mazmorras, viajes y zonas.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="recursos.html"><span class="menu-number">04</span><span><h2>Recursos</h2><p>Recolección, materiales, recetas y fabricación.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="economia.html"><span class="menu-number">05</span><span><h2>Economía</h2><p>Moneda, recompensas e intercambios disponibles.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="gremios.html"><span class="menu-number">06</span><span><h2>Gremios</h2><p>Organización, participación y funcionamiento de los gremios.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="misiones.html"><span class="menu-number">07</span><span><h2>Misiones</h2><p>Misiones, historias y logros del aventurero.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+<a class="menu-card" href="administracion.html"><span class="menu-number">08</span><span><h2>Administración</h2><p>Reportes, herramientas y asistencia administrativa.</p><span class="menu-open">ABRIR CATÁLOGO →</span></span></a>
+</div>
+<div class="menu-foot">Cada categoría abre una página diferente. Desde su catálogo podrás entrar en cada subguía y regresar al nivel anterior o al menú principal.</div>
+<div class="actions"><a class="btn alt" href="index.html">← Volver a la portada</a></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Guerra de Titanes · Manual oficial del juego</div></footer>
+</body></html>
