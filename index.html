@@ -122,6 +122,35 @@
     .story-mark { min-height: 290px; display: grid; place-items: center; border: 1px solid var(--line); background: radial-gradient(circle, rgba(198,161,91,.12), transparent 62%), #0b0b0c; text-align: center; padding: 30px; }
     .story-mark strong { display: block; font-family: Cinzel, Georgia, serif; color: var(--gold-light); font-size: clamp(25px, 4vw, 40px); letter-spacing: .1em; }
     .story-mark span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .24em; margin-top: 12px; text-transform: uppercase; }
+    .world-map { background: rgba(8,8,10,.66); border-block: 1px solid var(--line); }
+    .map-layout { display: grid; grid-template-columns: 1.35fr .65fr; gap: 22px; align-items: stretch; }
+    .map-canvas { position: relative; min-height: 490px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 48%,rgba(112,91,54,.18),transparent 67%),rgba(10,11,12,.82); }
+    .map-canvas::before { content:""; position:absolute; inset:0; opacity:.22; pointer-events:none; background-image:linear-gradient(rgba(198,161,91,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(198,161,91,.14) 1px,transparent 1px); background-size:34px 34px; mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent); }
+    .map-art { position:absolute; inset:5% 8%; width:84%; height:90%; }
+    .map-land { fill:#25251f; stroke:#a98b53; stroke-width:2.2; stroke-linejoin:round; }
+    .map-detail { fill:none; stroke:rgba(224,196,133,.38); stroke-width:1.2; stroke-dasharray:5 7; }
+    .map-watermark { position:absolute; top:18px; left:20px; color:rgba(231,204,145,.62); font:11px Cinzel,Georgia,serif; letter-spacing:.2em; }
+    .map-compass { position:absolute; right:20px; top:18px; color:var(--gold-light); text-align:center; font:12px Cinzel,Georgia,serif; }
+    .map-compass b { display:block; font-size:25px; font-weight:400; }
+    .map-pin { position:absolute; z-index:2; transform:translate(-50%,-50%); border:1px solid var(--gold); border-radius:50%; width:43px; height:43px; background:rgba(13,13,14,.94); color:var(--gold-light); font:700 11px Manrope,sans-serif; cursor:pointer; box-shadow:0 0 0 5px rgba(198,161,91,.10),0 5px 18px #000; transition:.2s; }
+    .map-pin:hover,.map-pin[aria-pressed="true"] { background:var(--gold); color:#111; box-shadow:0 0 0 7px rgba(198,161,91,.18),0 5px 22px #000; }
+    .pin-safe { left:48%; top:48%; }
+    .pin-yellow { left:67%; top:34%; }
+    .pin-red { left:29%; top:35%; }
+    .pin-black { left:56%; top:72%; }
+    .map-legend { position:absolute; left:18px; bottom:16px; display:flex; flex-wrap:wrap; gap:9px 15px; color:#c5bcae; font-size:10px; }
+    .map-legend span { display:flex; align-items:center; gap:6px; }
+    .map-legend i { width:7px; height:7px; display:inline-block; border-radius:50%; background:var(--gold); }
+    .map-legend .yellow { background:#d8b65d; } .map-legend .red { background:#a85b4c; } .map-legend .black { background:#777; }
+    .map-info { display:flex; flex-direction:column; justify-content:center; padding:30px; border:1px solid var(--line); background:rgba(18,18,20,.88); }
+    .map-info .eyebrow { font-size:10px; }
+    .map-info h3 { color:var(--gold-light); font-size:25px; margin:12px 0; }
+    .map-info p { color:var(--muted); font-size:13px; }
+    .map-status { display:inline-flex; align-items:center; gap:8px; width:fit-content; padding:7px 10px; border:1px solid var(--line); color:var(--gold-light); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+    .map-status::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+    .map-note { margin:16px 0 0; color:#8e887e; font-size:10px; line-height:1.6; }
+    @media (max-width:850px) { .map-layout { grid-template-columns:1fr; } .map-canvas { min-height:420px; } .map-info { min-height:220px; } }
+    @media (max-width:560px) { .map-canvas { min-height:350px; } .map-art { inset:8% 3%; width:94%; height:84%; } .map-pin { width:38px; height:38px; } .map-legend { left:12px; right:12px; bottom:12px; gap:7px 10px; font-size:9px; } .map-watermark { left:12px; top:12px; font-size:9px; } .map-compass { right:12px; top:10px; } .map-info { padding:23px; } }
     .systems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .system-card { min-height: 190px; padding: 25px 21px; background: linear-gradient(145deg,#171719,#101012); border: 1px solid var(--line); transition: transform .2s,border-color .2s,background .2s; }
     .system-card:hover { transform: translateY(-4px); border-color: rgba(231,204,145,.65); background: #191817; }
@@ -182,6 +211,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
         <a href="#universo">Universo</a>
+        <a href="#mapa">Mapa del mundo</a>
         <a href="#sistemas">Sistemas</a>
         <a href="#demostracion">Así funciona</a>
         <a href="#comenzar">Cómo comenzar</a>
@@ -219,6 +249,43 @@
         </div>
         <div class="story-mark">
           <div><strong>FORJA TU<br>LEYENDA</strong><span>Guerra de Titanes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-map" id="mapa">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Atlas de Guerra de Titanes</div>
+          <h2>El mundo por descubrir</h2>
+          <p>Explora las zonas del mapa y consulta su clasificación de peligro.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas" aria-label="Mapa conceptual interactivo de las zonas de Guerra de Titanes">
+            <div class="map-watermark">CARTOGRAFÍA · MUNDO CONOCIDO</div>
+            <div class="map-compass"><b>✥</b>N</div>
+            <svg class="map-art" viewBox="0 0 640 470" role="img" aria-label="Silueta ilustrativa de un continente fantástico">
+              <path class="map-land" d="M111 82 L151 55 194 65 222 42 267 58 298 43 337 67 383 57 408 83 451 80 480 111 522 119 535 154 515 182 540 216 517 248 529 282 501 307 484 350 450 359 430 401 390 411 359 438 322 421 287 440 255 414 220 424 195 397 157 389 146 354 113 339 101 304 72 281 85 244 62 215 79 184 65 151 91 127 Z"/>
+              <path class="map-land" d="M478 377 L506 363 528 376 523 400 498 415 478 401 Z"/>
+              <path class="map-land" d="M128 411 L150 397 169 408 164 429 141 438 124 427 Z"/>
+              <path class="map-detail" d="M110 150 Q210 110 300 150 T500 160 M92 260 Q210 220 320 265 T520 270 M160 360 Q260 315 360 355 T470 350"/>
+              <path class="map-detail" d="M260 65 Q230 160 270 240 T255 410 M390 70 Q355 170 390 260 T380 410"/>
+              <g fill="#c6a15b" opacity=".72"><circle cx="206" cy="125" r="3"/><circle cx="432" cy="140" r="3"/><circle cx="180" cy="315" r="3"/><circle cx="420" cy="330" r="3"/><circle cx="330" cy="205" r="3"/></g>
+            </svg>
+            <button class="map-pin pin-safe" type="button" data-zone="safe" aria-label="Consultar zona segura" aria-pressed="true">I</button>
+            <button class="map-pin pin-yellow" type="button" data-zone="yellow" aria-label="Consultar zona amarilla" aria-pressed="false">II</button>
+            <button class="map-pin pin-red" type="button" data-zone="red" aria-label="Consultar zona roja" aria-pressed="false">III</button>
+            <button class="map-pin pin-black" type="button" data-zone="black" aria-label="Consultar zona negra" aria-pressed="false">IV</button>
+            <div class="map-legend"><span><i></i>Segura</span><span><i class="yellow"></i>Amarilla</span><span><i class="red"></i>Roja</span><span><i class="black"></i>Negra</span></div>
+          </div>
+          <aside class="map-info" aria-live="polite" aria-atomic="true">
+            <div class="eyebrow">Zona seleccionada</div>
+            <h3 id="zoneTitle">Zona segura</h3>
+            <span class="map-status" id="zoneStatus">Peligro seguro</span>
+            <p id="zoneDescription">Has seleccionado la categoría segura del mundo. Este espacio mostrará los detalles de la región cuando definamos sus ubicaciones y características oficiales.</p>
+            <p class="map-note">Mapa conceptual provisional. La distribución, los nombres de regiones y sus detalles se ajustarán a la geografía oficial del juego.</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -329,6 +396,22 @@
         navLinks.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+    const zoneDetails = {
+      safe: { title: 'Zona segura', status: 'Peligro seguro', description: 'Has seleccionado la categoría segura del mundo. Aquí aparecerán las regiones y los puntos de interés que correspondan a esta categoría.' },
+      yellow: { title: 'Zona amarilla', status: 'Peligro moderado', description: 'Has seleccionado la categoría amarilla. Sus regiones, condiciones y puntos de interés se mostrarán aquí cuando estén definidos en el juego.' },
+      red: { title: 'Zona roja', status: 'Peligro alto', description: 'Has seleccionado la categoría roja. Esta ficha queda preparada para incorporar la información oficial de sus regiones.' },
+      black: { title: 'Zona negra', status: 'Peligro extremo', description: 'Has seleccionado la categoría negra. Aquí se incorporarán los detalles oficiales de esta categoría cuando estén confirmados.' }
+    };
+    document.querySelectorAll('.map-pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        const zone = zoneDetails[pin.dataset.zone];
+        if (!zone) return;
+        document.querySelectorAll('.map-pin').forEach(item => item.setAttribute('aria-pressed', String(item === pin)));
+        document.getElementById('zoneTitle').textContent = zone.title;
+        document.getElementById('zoneStatus').textContent = zone.status;
+        document.getElementById('zoneDescription').textContent = zone.description;
       });
     });
     document.getElementById('year').textContent = new Date().getFullYear();
