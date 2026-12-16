@@ -1,0 +1,33 @@
+/* Movimiento ambiental para Guerra de Titanes: suave, discreto y accesible */
+@keyframes titan-world-drift {
+  0%,100% { background-position: 50% 48%; }
+  50% { background-position: 52% 52%; }
+}
+@keyframes titan-image-breathe {
+  0%,100% { transform: scale(1.015) translate3d(0,0,0); }
+  50% { transform: scale(1.045) translate3d(-.35%,.25%,0); }
+}
+body {
+  animation: titan-world-drift 34s ease-in-out infinite;
+  background-size: 108% auto, cover !important;
+}
+body::before {
+  animation: titan-image-breathe 38s ease-in-out infinite;
+  transform-origin: center;
+}
+.tile, .guide-card, .menu-card, .category-card, .world-card, .feature-card {
+  transition: transform .45s ease, border-color .45s ease, box-shadow .45s ease;
+  will-change: transform;
+}
+.tile:hover, .guide-card:hover, .menu-card:hover, .category-card:hover, .world-card:hover, .feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0,0,0,.34);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
