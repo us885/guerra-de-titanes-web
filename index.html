@@ -316,19 +316,44 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
-  </style>
+  
+.guide-hero{padding:74px 0 48px;text-align:center;background:linear-gradient(90deg,rgba(5,5,7,.40),rgba(5,5,7,.20)),url("portada(1).png") center 38%/cover}
+.guide-hero h1{font-size:clamp(32px,6vw,56px);margin:12px 0;color:#fff0c8}
+.guide-hero p{max-width:760px;margin:0 auto;color:#f0e9dc}
+.guide-wrap{width:min(1040px,calc(100% - 36px));margin:0 auto}
+.guide-intro{padding:48px 0 20px;text-align:center}
+.guide-intro h2,.guide-panel h2{font-family:Cinzel,Georgia,serif;color:var(--gold-light)}
+.guide-intro p,.guide-panel p{color:#d2cabb}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px 0 70px}
+.guide-card{display:block;text-decoration:none;padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(37,32,25,.94),rgba(15,16,18,.96));min-height:170px;transition:.2s}
+.guide-card:hover{transform:translateY(-3px);border-color:var(--gold-light)}
+.guide-card small{color:var(--gold);letter-spacing:.16em;font-weight:800}
+.guide-card h3{font:600 18px Cinzel,Georgia,serif;color:var(--gold-light);margin:10px 0}
+.guide-card p{font-size:12px;color:#d2cabb;margin:0}
+.guide-panel{margin:0 auto 34px;padding:26px;border:1px solid var(--line);background:rgba(17,17,19,.88)}
+.guide-panel li{color:#d2cabb;margin:9px 0}
+.guide-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 60px}
+.guide-actions a{display:inline-flex;padding:11px 16px;border:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em}
+.guide-actions a:hover{background:var(--gold);color:#111}
+.breadcrumb{font-size:11px;color:#c5bcae;padding:18px 0}
+.breadcrumb a{color:var(--gold-light);text-decoration:none}
+.guide-command{display:inline-block;padding:7px 11px;background:#09090a;border:1px solid var(--line);color:var(--gold-light);font:13px ui-monospace,monospace;margin:5px 4px 5px 0}
+.guide-status{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#e5bd70}
+@media(max-width:760px){.guide-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.guide-grid{grid-template-columns:1fr}.guide-hero{padding:55px 0 38px}}
+</style>
 </head>
 <body>
   <div class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#inicio">GUERRA DE TITANES</a>
+      <a class="brand" href="index.html">GUERRA DE TITANES</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="#universo">Universo</a>
-        <a href="#mapa">Mapa del mundo</a>
-        <a href="#sistemas">Sistemas</a>
-        <a href="#demostracion">Así funciona</a>
-        <a href="#comenzar">Cómo comenzar</a>
+        <a href="#inicio">Inicio</a>
+        <a href="#guias">Guías</a>
+        <a href="#guias">Categorías</a>
+        <a href="#comenzar">Cómo jugar</a>
+        <a href="#comenzar">Primeros pasos</a>
         <a href="#portal">Portal del jugador</a>
         <a href="#bestiario">Bestiario</a>
         <a href="#arsenal">Biblioteca</a>
@@ -341,253 +366,13 @@
 
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-inner">
-        <div class="eyebrow">Un universo · Tu propia leyenda</div>
-        <h1>GUERRA DE TITANES</h1>
-        <div class="hero-sub">EL MUNDO DE LOS GUERREROS</div>
-        <p class="hero-copy">Adéntrate en un mundo de fantasía medieval. Descubre sus sistemas, desarrolla tu personaje y escribe tu propio camino.</p>
-        <div class="actions">
-          <a class="btn" href="#comenzar">Comenzar aventura</a>
-          <a class="btn btn-outline" href="#universo">Descubrir el universo</a>
-        </div>
-        <div class="cover-frame">
-          <img src="portada(1).png" alt="Ilustración oficial de Guerra de Titanes" fetchpriority="high">
-        </div>
-      </div>
+      <div class="hero-inner"><div class="eyebrow">Manual oficial · Un universo · Tu propia leyenda</div><h1>GUERRA DE TITANES</h1><div class="hero-sub">EL MUNDO DE LOS GUERREROS</div><p class="hero-copy">Aprende a jugar desde cero. Encuentra instrucciones claras para cada sistema, descubre cómo funcionan las herramientas y consulta los comandos del bot.</p><div class="actions"><a class="btn" href="#guias">Explorar las guías</a><a class="btn btn-outline" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Canal oficial</a></div></div>
     </section>
-
-    <section class="story" id="universo">
-      <div class="wrap story-grid">
-        <div>
-          <div class="eyebrow">El universo</div>
-          <h2>Tu historia está por escribirse.</h2>
-          <p>Guerra de Titanes es una aventura de rol ambientada en un universo de fantasía medieval. Cada jugador puede crear su identidad, explorar los distintos sistemas del juego y avanzar a su propio ritmo.</p>
-          <p>Este es el punto de partida. Recorre las secciones, conoce las posibilidades y prepárate para formar parte de la comunidad.</p>
-          <a class="btn btn-outline" href="#sistemas">Explorar sistemas</a>
-        </div>
-        <div class="story-mark">
-          <div><strong>FORJA TU<br>LEYENDA</strong><span>Guerra de Titanes</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="world-map" id="mapa">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Atlas de Guerra de Titanes</div>
-          <h2>El mundo por descubrir</h2>
-          <p>Explora las zonas del mapa y consulta su clasificación de peligro.</p>
-          <div class="rule"></div>
-        </div>
-        <div class="map-layout">
-          <div class="map-canvas" aria-label="Mapa conceptual interactivo de las zonas de Guerra de Titanes">
-            <div class="map-watermark">CARTOGRAFÍA · MUNDO CONOCIDO</div>
-            <div class="map-compass"><b>✥</b>N</div>
-            <svg class="map-art" viewBox="0 0 640 470" role="img" aria-label="Silueta ilustrativa de un continente fantástico">
-              <path class="map-land" d="M111 82 L151 55 194 65 222 42 267 58 298 43 337 67 383 57 408 83 451 80 480 111 522 119 535 154 515 182 540 216 517 248 529 282 501 307 484 350 450 359 430 401 390 411 359 438 322 421 287 440 255 414 220 424 195 397 157 389 146 354 113 339 101 304 72 281 85 244 62 215 79 184 65 151 91 127 Z"/>
-              <path class="map-land" d="M478 377 L506 363 528 376 523 400 498 415 478 401 Z"/>
-              <path class="map-land" d="M128 411 L150 397 169 408 164 429 141 438 124 427 Z"/>
-              <path class="map-detail" d="M110 150 Q210 110 300 150 T500 160 M92 260 Q210 220 320 265 T520 270 M160 360 Q260 315 360 355 T470 350"/>
-              <path class="map-detail" d="M260 65 Q230 160 270 240 T255 410 M390 70 Q355 170 390 260 T380 410"/>
-              <g fill="#c6a15b" opacity=".72"><circle cx="206" cy="125" r="3"/><circle cx="432" cy="140" r="3"/><circle cx="180" cy="315" r="3"/><circle cx="420" cy="330" r="3"/><circle cx="330" cy="205" r="3"/></g>
-            </svg>
-            <button class="map-pin pin-safe" type="button" data-zone="safe" aria-label="Consultar zona segura" aria-pressed="true">I</button>
-            <button class="map-pin pin-yellow" type="button" data-zone="yellow" aria-label="Consultar zona amarilla" aria-pressed="false">II</button>
-            <button class="map-pin pin-red" type="button" data-zone="red" aria-label="Consultar zona roja" aria-pressed="false">III</button>
-            <button class="map-pin pin-black" type="button" data-zone="black" aria-label="Consultar zona negra" aria-pressed="false">IV</button>
-            <div class="map-legend"><span><i></i>Segura</span><span><i class="yellow"></i>Amarilla</span><span><i class="red"></i>Roja</span><span><i class="black"></i>Negra</span></div>
-          </div>
-          <aside class="map-info" aria-live="polite" aria-atomic="true">
-            <div class="eyebrow">Zona seleccionada</div>
-            <h3 id="zoneTitle">Zona segura</h3>
-            <span class="map-status" id="zoneStatus">Peligro seguro</span>
-            <p id="zoneDescription">Has seleccionado la categoría segura del mundo. Este espacio mostrará los detalles de la región cuando definamos sus ubicaciones y características oficiales.</p>
-            <p class="map-note">Mapa conceptual provisional. La distribución, los nombres de regiones y sus detalles se ajustarán a la geografía oficial del juego.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="proof-strip" aria-label="Características del juego">
-      <div class="wrap proof-grid">
-        <div class="proof-item"><strong>WhatsApp</strong><span>Plataforma del juego</span></div>
-        <div class="proof-item"><strong>08</strong><span>Sistemas principales</span></div>
-        <div class="proof-item"><strong>.menu</strong><span>Acceso al menú</span></div>
-        <div class="proof-item"><strong>Tu historia</strong><span>Tu propio recorrido</span></div>
-      </div>
-    </section>
-
-    <section class="demo" id="demostracion">
-      <div class="wrap demo-grid">
-        <div class="demo-copy">
-          <div class="eyebrow">Así funciona</div>
-          <h2>Todo comienza en WhatsApp.</h2>
-          <p>Consulta el menú del bot para descubrir las categorías y encontrar los comandos disponibles. Cada apartado reúne herramientas de una parte distinta del juego.</p>
-          <p>Empieza con <code>.menu</code> y después entra en la categoría que quieras explorar.</p>
-          <a class="btn btn-outline" href="#comenzar">Ver primeros pasos</a>
-        </div>
-        <div class="chat-window" aria-label="Ejemplo ilustrativo del menú de Guerra de Titanes">
-          <div class="chat-head"><div class="chat-emblem">GT</div><div><strong>Guerra de Titanes</strong><span>Ejemplo de navegación · WhatsApp</span></div></div>
-          <div class="chat-body">
-            <div class="chat-bubble">
-              <p><strong>GUERRA DE TITANES</strong><br>Elige una categoría para consultar sus comandos:</p>
-              <ul>
-                <li>⚔ Principal</li><li>♜ Personaje</li>
-                <li>⚔ Combate</li><li>⛧ Recursos</li>
-                <li>◈ Economía</li><li>♜ Gremios</li>
-                <li>❖ Misiones</li><li>♛ Administración</li>
-              </ul>
-              <span class="chat-time">Vista ilustrativa</span>
-            </div>
-            <div class="chat-command">.menu</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sistemas">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">El juego</div>
-          <h2>Ocho pilares de aventura</h2>
-          <p>Conoce las principales áreas que forman parte de Guerra de Titanes.</p>
-          <div class="rule"></div>
-        </div>
-        <div class="systems">
-          <article class="system-card"><div class="system-number">01 / BASE</div><h3>Principal</h3><p>Encuentra los comandos generales y las opciones esenciales para orientarte.</p></article>
-          <article class="system-card"><div class="system-number">02 / IDENTIDAD</div><h3>Personaje</h3><p>Registra tu personaje, consulta tu perfil y administra tu inventario y equipo.</p></article>
-          <article class="system-card"><div class="system-number">03 / DESAFÍO</div><h3>Combate</h3><p>Accede a los comandos relacionados con los enfrentamientos y los desafíos.</p></article>
-          <article class="system-card"><div class="system-number">04 / RECOLECCIÓN</div><h3>Recursos</h3><p>Consulta las opciones dedicadas a los recursos y su gestión dentro del juego.</p></article>
-          <article class="system-card"><div class="system-number">05 / INTERCAMBIO</div><h3>Economía</h3><p>Explora las funciones vinculadas a la economía y la administración de bienes.</p></article>
-          <article class="system-card"><div class="system-number">06 / COMUNIDAD</div><h3>Gremios</h3><p>Descubre el apartado dedicado a la organización y participación en gremios.</p></article>
-          <article class="system-card"><div class="system-number">07 / PROGRESO</div><h3>Misiones</h3><p>Consulta misiones, logros e historias para seguir tu recorrido.</p></article>
-          <article class="system-card"><div class="system-number">08 / SOPORTE</div><h3>Administración</h3><p>Encuentra las opciones de reportes y las herramientas de administración.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="start" id="comenzar">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Primeros pasos</div>
-          <h2>Comienza tu aventura</h2>
-          <p>Si acabas de llegar, sigue esta pequeña guía para orientarte.</p>
-          <div class="rule"></div>
-        </div>
-        <div class="steps">
-          <article class="step"><div class="step-num">I</div><h3>Entra al juego</h3><p>Abre el chat del bot de Guerra de Titanes en WhatsApp.</p></article>
-          <article class="step"><div class="step-num">II</div><h3>Consulta el menú</h3><p>Escribe <code>.menu</code> para ver las categorías y los comandos disponibles.</p></article>
-          <article class="step"><div class="step-num">III</div><h3>Crea tu personaje</h3><p>Consulta la categoría Personaje y utiliza <code>.registro</code> para comenzar.</p></article>
-        </div>
-        <p class="command-note">Escribe los comandos en el chat del bot, respetando el prefijo indicado en el menú.</p>
-      </div>
-    </section>
-
-
-    <section class="portal-section" id="portal">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Centro del aventurero</div><h2>Portal del jugador</h2><p>Una vista previa del espacio personal donde cada aventurero podrá consultar su progreso.</p><div class="rule"></div></div>
-        <div class="portal-grid">
-          <article class="player-card">
-            <div class="player-top"><div class="player-seal">GT</div><div><h3>Aventurero</h3><p>Perfil de demostración · Personaje de ejemplo</p></div></div>
-            <span class="sample-tag">Interfaz de muestra</span>
-            <p style="margin-top:20px">Nivel de personaje · Ejemplo</p><div class="level-line"><span></span></div>
-            <p>La ficha real podrá mostrar el nombre, nivel, experiencia, gremio, títulos y equipo del jugador.</p>
-          </article>
-          <div class="stat-grid">
-            <div class="stat-card"><strong>—</strong><span>Experiencia</span></div>
-            <div class="stat-card"><strong>—</strong><span>Victorias</span></div>
-            <div class="stat-card"><strong>—</strong><span>Misiones</span></div>
-            <div class="stat-card"><strong>—</strong><span>Recursos</span></div>
-          </div>
-        </div>
-        <p class="section-disclaimer">Panel visual preparado para una futura conexión segura con los datos reales del bot.</p>
-      </div>
-    </section>
-
-    <section class="codex-section" id="bestiario">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Archivo de criaturas</div><h2>Bestiario</h2><p>Un catálogo para descubrir las criaturas, sus categorías y la información que el juego tenga registrada.</p><div class="rule"></div></div>
-        <div class="data-grid">
-          <article class="data-card"><div class="data-icon">Ⅰ</div><h3>Criaturas comunes</h3><p>Espacio para fichas, descripción, nivel y región de aparición.</p></article>
-          <article class="data-card"><div class="data-icon">Ⅱ</div><h3>Criaturas especiales</h3><p>Registro de criaturas poco frecuentes y sus características confirmadas.</p></article>
-          <article class="data-card"><div class="data-icon">Ⅲ</div><h3>Jefes y titanes</h3><p>Archivo de grandes desafíos, disponible cuando el contenido esté implementado.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="clasificacion">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Salón de honor</div><h2>Clasificación de aventureros</h2><p>La futura tabla de posiciones reunirá los progresos registrados en el juego.</p><div class="rule"></div></div>
-        <div class="rank-list">
-          <div class="rank-card"><span class="rank-number">01</span><div><strong>Primer puesto</strong><p>El jugador mejor clasificado aparecerá aquí.</p></div><span class="rank-score">Pendiente de datos</span></div>
-          <div class="rank-card"><span class="rank-number">02</span><div><strong>Segundo puesto</strong><p>Posición calculada a partir de los registros del juego.</p></div><span class="rank-score">Pendiente de datos</span></div>
-          <div class="rank-card"><span class="rank-number">03</span><div><strong>Tercer puesto</strong><p>La clasificación se actualizará al conectar la base de datos.</p></div><span class="rank-score">Pendiente de datos</span></div>
-        </div>
-        <p class="section-disclaimer">No se muestran nombres ni puntuaciones inventadas. La clasificación real requiere conexión con el bot.</p>
-      </div>
-    </section>
-
-    <section class="codex-section" id="arsenal">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Archivo del equipo</div><h2>Biblioteca de objetos</h2><p>Un lugar para consultar el equipamiento, los materiales, las recetas y los objetos especiales.</p><div class="rule"></div></div>
-        <div class="data-grid">
-          <article class="data-card"><div class="data-icon">⚔</div><h3>Armas</h3><p>Fichas de armas, categorías y atributos oficiales.</p></article>
-          <article class="data-card"><div class="data-icon">⬡</div><h3>Armaduras</h3><p>Registro de piezas de equipo y sus características.</p></article>
-          <article class="data-card"><div class="data-icon">◇</div><h3>Materiales</h3><p>Recursos, componentes y objetos de fabricación.</p></article>
-          <article class="data-card"><div class="data-icon">⚒</div><h3>Recetas</h3><p>Guía de fabricación y requisitos confirmados.</p></article>
-          <article class="data-card"><div class="data-icon">✧</div><h3>Objetos especiales</h3><p>Espacio para artículos únicos y recompensas.</p></article>
-          <article class="data-card"><div class="data-icon">▣</div><h3>Colecciones</h3><p>Conjuntos y piezas que los jugadores podrán completar.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="progreso">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Reconocimiento</div><h2>Títulos, logros y reputación</h2><p>Un registro visual de los hitos que cada jugador consiga durante su aventura.</p><div class="rule"></div></div>
-        <div class="data-grid">
-          <article class="data-card"><div class="data-icon">♛</div><h3>Títulos</h3><p>Distinciones que podrán mostrarse junto al perfil al cumplir sus requisitos.</p></article>
-          <article class="data-card"><div class="data-icon">✦</div><h3>Insignias y logros</h3><p>Emblemas para reconocer objetivos y progresos completados.</p></article>
-          <article class="data-card"><div class="data-icon">⚜</div><h3>Reputación</h3><p>Espacio para mostrar reconocimiento y progreso en el mundo y los gremios.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="news-section" id="novedades">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Crónicas del reino</div><h2>Eventos y temporadas</h2><p>Un tablón para anunciar novedades, desafíos temporales y actividades de la comunidad.</p><div class="rule"></div></div>
-        <div class="event-grid">
-          <article class="event-card"><div class="event-date">Calendario</div><h3>Eventos especiales</h3><p>Publicaciones para actividades temporales cuando se anuncien oficialmente.</p></article>
-          <article class="event-card"><div class="event-date">Desafíos</div><h3>Misiones diarias y semanales</h3><p>Espacio para mostrar objetivos, condiciones y recompensas confirmadas.</p></article>
-          <article class="event-card"><div class="event-date">Temporadas</div><h3>Capítulos del mundo</h3><p>Una sección para futuras temporadas, avances y clasificaciones por periodo.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="identidad">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Identidad visual</div><h2>Los símbolos de Guerra de Titanes</h2><p>Una línea gráfica común para presentar el universo en la web y en la comunidad.</p><div class="rule"></div></div>
-        <div class="visual-grid">
-          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Escudo heráldico"><path d="M50 7 83 20v27c0 23-14 38-33 48C31 85 17 70 17 47V20Z" fill="#29251c" stroke="#e5bd70" stroke-width="3"/><path d="M50 18 72 27v20c0 16-9 27-22 35-13-8-22-19-22-35V27Z" fill="none" stroke="#a98342" stroke-width="2"/><path d="m50 27 5 15 15 2-12 10 4 15-12-8-12 8 4-15-12-10 15-2Z" fill="#e5bd70"/></svg><strong>EMBLEMA OFICIAL</strong><span>Identidad y sello del reino</span></div></div>
-          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Castillo medieval"><path d="M15 84V39h16V25h12v14h14V25h12v14h16v45Z" fill="#302b21" stroke="#e5bd70" stroke-width="2.5"/><path d="M39 84V63a11 11 0 0 1 22 0v21M22 48h8m40 0h8M45 18h10v7H45Z" fill="none" stroke="#f0d69e" stroke-width="2.5"/><path d="M50 5v13m-7-7h14" stroke="#e5bd70" stroke-width="2"/></svg><strong>UNIVERSO</strong><span>Fortalezas y territorios</span></div></div>
-          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Insignia de rango"><path d="M50 8 61 30l25 4-18 18 4 26-22-12-22 12 4-26-18-18 25-4Z" fill="#29251c" stroke="#e5bd70" stroke-width="3"/><circle cx="50" cy="47" r="13" fill="none" stroke="#f4dfad" stroke-width="3"/><path d="m50 36 3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#e5bd70"/></svg><strong>INSIGNIAS</strong><span>Rangos y reconocimientos</span></div></div>
-          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Pergamino de anuncios"><path d="M25 13h49v68H25a9 9 0 0 1 0-18h49M25 13a9 9 0 0 0 0 18h49" fill="#d2b77e" stroke="#f4dfad" stroke-width="2.5"/><path d="M37 37h26M37 48h26M37 59h19" stroke="#5b482b" stroke-width="3" stroke-linecap="round"/><path d="M20 81h54" stroke="#e5bd70" stroke-width="3"/></svg><strong>ANUNCIOS</strong><span>Carteles y noticias</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="community" id="comunidad">
-      <div class="wrap">
-        <div class="community-panel">
-          <div class="eyebrow">Forma parte del universo</div>
-          <h2>La comunidad te espera.</h2>
-          <p>Sigue el canal oficial de Guerra de Titanes para estar al tanto de las novedades y los anuncios del proyecto.</p>
-          <a class="btn" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Unirme al canal oficial</a>
-        </div>
-      </div>
-    </section>
+    <section class="story"><div class="wrap story-grid"><div><div class="eyebrow">Bienvenido al reino</div><h2>Tu manual para aprender a jugar.</h2><p>Esta web está organizada como una biblioteca de instrucciones. Cada categoría abre una página propia y cada apartado tiene su guía independiente. Puedes aprender a tu ritmo y volver al menú cuando lo necesites.</p><p>Las instrucciones se actualizarán de acuerdo con las funciones reales del bot. Cuando un comando o requisito todavía no esté confirmado, la guía lo indicará claramente.</p></div><div class="story-mark"><div><strong>GUERRA<br>DE TITANES</strong><span>Conoce · Aprende · Explora</span></div></div></div></section>
+    <section id="guias"><div class="wrap"><div class="section-head"><div class="eyebrow">Biblioteca de instrucciones</div><h2>Elige qué quieres aprender</h2><p>Abre una categoría para entrar en su propio menú y después selecciona una guía específica.</p><div class="rule"></div></div><div class="systems"><a class="system-card" href="principal.html" style="display:block;text-decoration:none"><div class="system-number">01 / GUÍA</div><h3>Principal</h3><p>Aprende a orientarte, consultar el menú y conocer las normas y herramientas generales.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="personaje.html" style="display:block;text-decoration:none"><div class="system-number">02 / GUÍA</div><h3>Personaje</h3><p>Todo lo relacionado con la identidad, el perfil, el inventario y el equipo del aventurero.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="combate.html" style="display:block;text-decoration:none"><div class="system-number">03 / GUÍA</div><h3>Combate</h3><p>Guías para comprender los enfrentamientos, la curación, los monstruos, las mazmorras y los viajes.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="recursos.html" style="display:block;text-decoration:none"><div class="system-number">04 / GUÍA</div><h3>Recursos</h3><p>Aprende cómo se obtienen, almacenan y utilizan los materiales y objetos de fabricación.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="economia.html" style="display:block;text-decoration:none"><div class="system-number">05 / GUÍA</div><h3>Economía</h3><p>Guías para entender la moneda del juego, el mercado y las operaciones económicas.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="gremios.html" style="display:block;text-decoration:none"><div class="system-number">06 / GUÍA</div><h3>Gremios</h3><p>Conoce el espacio de comunidad y las herramientas de cooperación entre jugadores.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="misiones.html" style="display:block;text-decoration:none"><div class="system-number">07 / GUÍA</div><h3>Misiones</h3><p>Aprende a consultar objetivos, seguir historias y reclamar recompensas disponibles.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a><a class="system-card" href="administracion.html" style="display:block;text-decoration:none"><div class="system-number">08 / GUÍA</div><h3>Administración</h3><p>Ayuda, reportes y herramientas de administración. Las acciones administrativas pueden estar restringidas.</p><span style="display:inline-block;margin-top:16px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:.12em">ABRIR CATEGORÍA →</span></a></div></div></section>
+    <section class="start"><div class="wrap"><div class="section-head"><div class="eyebrow">Empieza aquí</div><h2>Cómo comenzar tu aventura</h2><p>Tres pasos para orientarte antes de explorar el resto del manual.</p><div class="rule"></div></div><div class="steps"><article class="step"><div class="step-num">I</div><h3>Abre WhatsApp</h3><p>Entra en el chat del bot oficial de Guerra de Titanes.</p></article><article class="step"><div class="step-num">II</div><h3>Consulta el menú</h3><p>Escribe <code>.menu</code> para ver las categorías y las opciones disponibles.</p></article><article class="step"><div class="step-num">III</div><h3>Lee esta guía</h3><p>Selecciona una categoría y sigue las instrucciones de cada apartado.</p></article></div></div></section>
+    <section class="community" id="comunidad"><div class="wrap"><div class="community-panel"><div class="eyebrow">Comunidad oficial</div><h2>Forma parte del universo.</h2><p>Sigue el canal oficial para conocer anuncios, novedades y actualizaciones de Guerra de Titanes.</p><a class="btn" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Unirme al canal oficial</a></div></div></section>
   </main>
-
   <footer>
     <div class="wrap footer-inner">
       <span>© <span id="year">2026</span> Guerra de Titanes · Página oficial</span>
