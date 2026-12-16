@@ -169,6 +169,38 @@
     .community-panel { max-width: 760px; margin: 0 auto; padding: 52px 28px; border: 1px solid var(--line); background: rgba(18,18,20,.8); }
     .community-panel h2 { color: var(--gold-light); font-size: clamp(27px,4vw,38px); margin: 12px 0; }
     .community-panel p { color: var(--muted); font-size: 14px; margin: 0 auto 23px; max-width: 540px; }
+
+    .portal-section,.codex-section,.news-section { background: rgba(8,8,10,.72); border-block:1px solid var(--line); }
+    .portal-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:18px; }
+    .player-card,.stat-card,.data-card,.event-card,.rank-card { border:1px solid var(--line); background:rgba(18,18,20,.91); padding:24px; }
+    .player-top { display:flex; align-items:center; gap:15px; margin-bottom:22px; }
+    .player-seal { width:58px; height:58px; display:grid; place-items:center; border:1px solid var(--gold); color:var(--gold-light); font:22px Cinzel,serif; background:rgba(198,161,91,.08); }
+    .player-card h3,.data-card h3,.event-card h3 { color:var(--gold-light); margin:0 0 7px; font-size:18px; }
+    .player-card p,.data-card p,.event-card p,.rank-card p { color:var(--muted); font-size:12px; margin:0; }
+    .sample-tag { display:inline-block; margin-top:9px; color:#d9c28f; border:1px solid var(--line); padding:4px 8px; font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+    .level-line { height:7px; background:#29251d; margin:10px 0 17px; overflow:hidden; }
+    .level-line span { display:block; width:68%; height:100%; background:linear-gradient(90deg,#8e6d36,var(--gold-light)); }
+    .stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .stat-card strong { display:block; color:var(--gold-light); font:22px Cinzel,Georgia,serif; }
+    .stat-card span { color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .data-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .data-card { min-height:170px; }
+    .data-icon { color:var(--gold); font:26px Cinzel,Georgia,serif; margin-bottom:12px; }
+    .rank-list { display:grid; gap:9px; }
+    .rank-card { display:grid; grid-template-columns:42px 1fr auto; align-items:center; gap:14px; padding:15px 18px; }
+    .rank-number { color:var(--gold-light); font:22px Cinzel,Georgia,serif; }
+    .rank-card strong { color:var(--text); font-size:13px; }
+    .rank-score { color:var(--gold-light); font-size:12px; }
+    .event-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .event-date { color:var(--gold); font-size:10px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+    .visual-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .visual-tile { min-height:155px; display:grid; place-items:center; text-align:center; padding:20px; border:1px solid var(--line); background:linear-gradient(145deg,rgba(35,29,20,.86),rgba(12,12,13,.94)); }
+    .visual-tile strong { display:block; color:var(--gold-light); font:16px Cinzel,Georgia,serif; }
+    .visual-tile span { display:block; color:var(--muted); font-size:10px; margin-top:8px; }
+    .section-disclaimer { text-align:center; color:#928b7e; font-size:10px; margin:22px auto 0; max-width:760px; }
+    @media(max-width:850px) { .portal-grid { grid-template-columns:1fr; } .data-grid,.event-grid { grid-template-columns:repeat(2,1fr); } .visual-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:560px) { .data-grid,.event-grid { grid-template-columns:1fr; } .visual-grid { grid-template-columns:repeat(2,1fr); } .rank-card { grid-template-columns:32px 1fr; } .rank-score { grid-column:2; } }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0; color: #817b72; font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
     .footer-inner a { color: var(--gold); text-decoration: none; }
@@ -215,6 +247,10 @@
         <a href="#sistemas">Sistemas</a>
         <a href="#demostracion">Así funciona</a>
         <a href="#comenzar">Cómo comenzar</a>
+        <a href="#portal">Portal del jugador</a>
+        <a href="#bestiario">Bestiario</a>
+        <a href="#arsenal">Biblioteca</a>
+        <a href="#novedades">Eventos</a>
         <a href="#comunidad">Comunidad</a>
         <a class="nav-cta" href="https://whatsapp.com/channel/0029Vb7J4ESBfxo4qyNDL62e" target="_blank" rel="noopener noreferrer">Canal oficial</a>
       </nav>
@@ -362,6 +398,99 @@
           <article class="step"><div class="step-num">III</div><h3>Crea tu personaje</h3><p>Consulta la categoría Personaje y utiliza <code>.registro</code> para comenzar.</p></article>
         </div>
         <p class="command-note">Escribe los comandos en el chat del bot, respetando el prefijo indicado en el menú.</p>
+      </div>
+    </section>
+
+
+    <section class="portal-section" id="portal">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Centro del aventurero</div><h2>Portal del jugador</h2><p>Una vista previa del espacio personal donde cada aventurero podrá consultar su progreso.</p><div class="rule"></div></div>
+        <div class="portal-grid">
+          <article class="player-card">
+            <div class="player-top"><div class="player-seal">GT</div><div><h3>Aventurero</h3><p>Perfil de demostración · Personaje de ejemplo</p></div></div>
+            <span class="sample-tag">Interfaz de muestra</span>
+            <p style="margin-top:20px">Nivel de personaje · Ejemplo</p><div class="level-line"><span></span></div>
+            <p>La ficha real podrá mostrar el nombre, nivel, experiencia, gremio, títulos y equipo del jugador.</p>
+          </article>
+          <div class="stat-grid">
+            <div class="stat-card"><strong>—</strong><span>Experiencia</span></div>
+            <div class="stat-card"><strong>—</strong><span>Victorias</span></div>
+            <div class="stat-card"><strong>—</strong><span>Misiones</span></div>
+            <div class="stat-card"><strong>—</strong><span>Recursos</span></div>
+          </div>
+        </div>
+        <p class="section-disclaimer">Panel visual preparado para una futura conexión segura con los datos reales del bot.</p>
+      </div>
+    </section>
+
+    <section class="codex-section" id="bestiario">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Archivo de criaturas</div><h2>Bestiario</h2><p>Un catálogo para descubrir las criaturas, sus categorías y la información que el juego tenga registrada.</p><div class="rule"></div></div>
+        <div class="data-grid">
+          <article class="data-card"><div class="data-icon">Ⅰ</div><h3>Criaturas comunes</h3><p>Espacio para fichas, descripción, nivel y región de aparición.</p></article>
+          <article class="data-card"><div class="data-icon">Ⅱ</div><h3>Criaturas especiales</h3><p>Registro de criaturas poco frecuentes y sus características confirmadas.</p></article>
+          <article class="data-card"><div class="data-icon">Ⅲ</div><h3>Jefes y titanes</h3><p>Archivo de grandes desafíos, disponible cuando el contenido esté implementado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clasificacion">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Salón de honor</div><h2>Clasificación de aventureros</h2><p>La futura tabla de posiciones reunirá los progresos registrados en el juego.</p><div class="rule"></div></div>
+        <div class="rank-list">
+          <div class="rank-card"><span class="rank-number">01</span><div><strong>Primer puesto</strong><p>El jugador mejor clasificado aparecerá aquí.</p></div><span class="rank-score">Pendiente de datos</span></div>
+          <div class="rank-card"><span class="rank-number">02</span><div><strong>Segundo puesto</strong><p>Posición calculada a partir de los registros del juego.</p></div><span class="rank-score">Pendiente de datos</span></div>
+          <div class="rank-card"><span class="rank-number">03</span><div><strong>Tercer puesto</strong><p>La clasificación se actualizará al conectar la base de datos.</p></div><span class="rank-score">Pendiente de datos</span></div>
+        </div>
+        <p class="section-disclaimer">No se muestran nombres ni puntuaciones inventadas. La clasificación real requiere conexión con el bot.</p>
+      </div>
+    </section>
+
+    <section class="codex-section" id="arsenal">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Archivo del equipo</div><h2>Biblioteca de objetos</h2><p>Un lugar para consultar el equipamiento, los materiales, las recetas y los objetos especiales.</p><div class="rule"></div></div>
+        <div class="data-grid">
+          <article class="data-card"><div class="data-icon">⚔</div><h3>Armas</h3><p>Fichas de armas, categorías y atributos oficiales.</p></article>
+          <article class="data-card"><div class="data-icon">⬡</div><h3>Armaduras</h3><p>Registro de piezas de equipo y sus características.</p></article>
+          <article class="data-card"><div class="data-icon">◇</div><h3>Materiales</h3><p>Recursos, componentes y objetos de fabricación.</p></article>
+          <article class="data-card"><div class="data-icon">⚒</div><h3>Recetas</h3><p>Guía de fabricación y requisitos confirmados.</p></article>
+          <article class="data-card"><div class="data-icon">✧</div><h3>Objetos especiales</h3><p>Espacio para artículos únicos y recompensas.</p></article>
+          <article class="data-card"><div class="data-icon">▣</div><h3>Colecciones</h3><p>Conjuntos y piezas que los jugadores podrán completar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="progreso">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Reconocimiento</div><h2>Títulos, logros y reputación</h2><p>Un registro visual de los hitos que cada jugador consiga durante su aventura.</p><div class="rule"></div></div>
+        <div class="data-grid">
+          <article class="data-card"><div class="data-icon">♛</div><h3>Títulos</h3><p>Distinciones que podrán mostrarse junto al perfil al cumplir sus requisitos.</p></article>
+          <article class="data-card"><div class="data-icon">✦</div><h3>Insignias y logros</h3><p>Emblemas para reconocer objetivos y progresos completados.</p></article>
+          <article class="data-card"><div class="data-icon">⚜</div><h3>Reputación</h3><p>Espacio para mostrar reconocimiento y progreso en el mundo y los gremios.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-section" id="novedades">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Crónicas del reino</div><h2>Eventos y temporadas</h2><p>Un tablón para anunciar novedades, desafíos temporales y actividades de la comunidad.</p><div class="rule"></div></div>
+        <div class="event-grid">
+          <article class="event-card"><div class="event-date">Calendario</div><h3>Eventos especiales</h3><p>Publicaciones para actividades temporales cuando se anuncien oficialmente.</p></article>
+          <article class="event-card"><div class="event-date">Desafíos</div><h3>Misiones diarias y semanales</h3><p>Espacio para mostrar objetivos, condiciones y recompensas confirmadas.</p></article>
+          <article class="event-card"><div class="event-date">Temporadas</div><h3>Capítulos del mundo</h3><p>Una sección para futuras temporadas, avances y clasificaciones por periodo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="identidad">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Identidad visual</div><h2>Los símbolos de Guerra de Titanes</h2><p>Una línea gráfica común para presentar el universo en la web y en la comunidad.</p><div class="rule"></div></div>
+        <div class="visual-grid">
+          <div class="visual-tile"><div><strong>EMBLEMA OFICIAL</strong><span>Identidad y sello del reino</span></div></div>
+          <div class="visual-tile"><div><strong>PANTALLA DE CARGA</strong><span>Presentación del universo</span></div></div>
+          <div class="visual-tile"><div><strong>INSIGNIAS</strong><span>Rangos y reconocimientos</span></div></div>
+          <div class="visual-tile"><div><strong>ANUNCIOS</strong><span>Carteles de eventos y noticias</span></div></div>
+        </div>
       </div>
     </section>
 
