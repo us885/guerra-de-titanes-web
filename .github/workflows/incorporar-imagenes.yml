@@ -23,7 +23,7 @@ jobs:
       - name: Preparar conversor de imágenes
         run: python -m pip install Pillow
 
-      - name: Extraer y validar las seis imágenes
+      - name: Extraer imágenes de ambientación
         shell: bash
         run: |
           python - <<'PY'
@@ -34,9 +34,6 @@ jobs:
 
           archive = Path("guerra-titanes-seis-imagenes-aprobadas.zip")
           expected = [
-              "personajes-guerrero-legendario.jpg",
-              "combate-campo-de-batalla.jpg",
-              "recursos-forja-legendaria.jpg",
               "economia-mercado-medieval.jpg",
               "gremios-fortaleza-del-gremio.jpg",
               "misiones-tablon-de-misiones.jpg",
@@ -53,21 +50,16 @@ jobs:
                   if len(matches) != 1:
                       raise SystemExit(f"Entrada ausente o duplicada: {name}")
                   raw = z.read(matches[0])
-                  try:
-                      with Image.open(BytesIO(raw)) as source:
-                          source.load()
-                          image = source.convert("RGB")
-                          target = out / name
-                          image.save(target, format="JPEG", quality=92, optimize=True)
-                  except Exception as error:
-                      raise SystemExit(f"No se pudo validar {name}: {error}")
-                  print(f"Preparada: {target} ({target.stat().st_size} bytes)")
+                  with Image.open(BytesIO(raw)) as source:
+                      source.load()
+                      source.convert("RGB").save(out / name, format="JPEG", quality=92, optimize=True)
+                  print(f"Preparada: assets/{name} ({(out / name).stat().st_size} bytes)")
           PY
 
-      - name: Guardar las imágenes en main
+      - name: Guardar imágenes en main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/personajes-guerrero-legendario.jpg assets/combate-campo-de-batalla.jpg assets/recursos-forja-legendaria.jpg assets/economia-mercado-medieval.jpg assets/gremios-fortaleza-del-gremio.jpg assets/misiones-tablon-de-misiones.jpg
-          git commit -m "Añadir seis imágenes aprobadas a las categorías"
+          git add assets/economia-mercado-medieval.jpg assets/gremios-fortaleza-del-gremio.jpg assets/misiones-tablon-de-misiones.jpg
+          git commit -m "Añadir imágenes de economía, gremios y misiones"
           git push origin main
