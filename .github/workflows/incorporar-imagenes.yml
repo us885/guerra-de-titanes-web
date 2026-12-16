@@ -58,7 +58,7 @@ jobs:
                   target = out / name
                   with z.open(info) as src, target.open("wb") as dst:
                       shutil.copyfileobj(src, dst)
-                  if target.read_bytes()[:2] != b"\\xff\\xd8":
+                  if target.read_bytes()[:2] != b"\xff\xd8":
                       raise SystemExit(f"El archivo no parece JPEG válido: {name}")
                   print(f"Preparada: {target} ({target.stat().st_size} bytes)")
           PY
