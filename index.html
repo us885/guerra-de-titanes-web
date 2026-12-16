@@ -201,6 +201,88 @@
     @media(max-width:850px) { .portal-grid { grid-template-columns:1fr; } .data-grid,.event-grid { grid-template-columns:repeat(2,1fr); } .visual-grid { grid-template-columns:repeat(2,1fr); } }
     @media(max-width:560px) { .data-grid,.event-grid { grid-template-columns:1fr; } .visual-grid { grid-template-columns:repeat(2,1fr); } .rank-card { grid-template-columns:32px 1fr; } .rank-score { grid-column:2; } }
 
+
+    /* Renovación visual: más luz, contraste e ilustración */
+    :root { --gold:#d6ad62; --gold-light:#f4dfad; --text:#fffaf0; --muted:#d0c7b8; --line:rgba(226,190,119,.34); }
+    body::before {
+      background:
+        linear-gradient(180deg,rgba(5,5,7,.34),rgba(5,5,7,.50)),
+        url("portada(1).png") center center / cover no-repeat;
+    }
+    .topbar { background:rgba(12,12,14,.84); }
+    .hero {
+      min-height:780px;
+      background:
+        linear-gradient(90deg,rgba(5,5,7,.28),rgba(5,5,7,.10) 48%,rgba(5,5,7,.30)),
+        linear-gradient(180deg,rgba(5,5,7,.08),rgba(5,5,7,.60)),
+        url("portada(1).png") center 38% / cover no-repeat;
+    }
+    .hero::before { inset:0; background:radial-gradient(ellipse at center,rgba(0,0,0,.04) 5%,rgba(0,0,0,.36) 100%); }
+    .hero::after { inset:25px; border:1px solid rgba(244,223,173,.32); box-shadow:inset 0 0 55px rgba(0,0,0,.12); }
+    .hero-inner { padding:88px 0 96px; }
+    h1 { color:#fff0c8; text-shadow:0 4px 28px rgba(0,0,0,.88),0 0 42px rgba(198,161,91,.25); }
+    .hero-copy { color:#f0e9dc; text-shadow:0 2px 8px #000; }
+    .hero-sub { color:#fff0d0; text-shadow:0 2px 8px #000; }
+    .eyebrow { color:#e5bd70; }
+    .section-head p,.story p,.demo-copy p,.step p,.system-card p,.data-card p,.event-card p,.player-card p,.rank-card p { color:#d2cabb; }
+    .proof-strip,.demo,.story,.world-map,.portal-section,.codex-section,.news-section,.start {
+      background:linear-gradient(135deg,rgba(18,17,16,.76),rgba(11,12,14,.68));
+      backdrop-filter:blur(3px);
+    }
+    .system-card,.step,.player-card,.stat-card,.data-card,.event-card,.rank-card,.community-panel {
+      background:linear-gradient(145deg,rgba(37,32,25,.92),rgba(15,16,18,.94));
+      box-shadow:0 12px 32px rgba(0,0,0,.22);
+    }
+    .system-card { position:relative; overflow:hidden; border-radius:3px; }
+    .system-card::after { content:""; position:absolute; right:-22px; bottom:-36px; width:120px; height:120px; border:1px solid rgba(226,190,119,.17); border-radius:50%; box-shadow:0 0 0 13px rgba(226,190,119,.035),0 0 0 27px rgba(226,190,119,.025); pointer-events:none; }
+    .data-card,.event-card,.step,.player-card,.community-panel { border-radius:4px; }
+    .data-card { position:relative; overflow:hidden; }
+    .data-icon { display:grid; place-items:center; width:48px; height:48px; border:1px solid rgba(226,190,119,.45); border-radius:50%; background:radial-gradient(circle,rgba(214,173,98,.22),rgba(214,173,98,.04)); font-size:25px; }
+    .story-mark {
+      position:relative; overflow:hidden; min-height:340px;
+      background:
+        linear-gradient(90deg,rgba(7,7,8,.26),rgba(7,7,8,.72)),
+        url("portada(1).png") center / cover no-repeat;
+      box-shadow:0 18px 45px rgba(0,0,0,.32);
+    }
+    .story-mark strong { color:#fff0c8; text-shadow:0 4px 18px #000; }
+    .map-canvas { background:radial-gradient(ellipse at 50% 48%,rgba(166,132,73,.32),transparent 68%),rgba(16,16,15,.78); }
+    .map-land { fill:#4a4332; stroke:#e0bd78; }
+    .map-detail { stroke:rgba(255,226,165,.52); }
+    .map-info { background:rgba(35,31,24,.92); }
+    .chat-window { background:#17201d; box-shadow:0 18px 55px rgba(0,0,0,.4); }
+    .chat-bubble { background:#26342e; color:#fff8e9; }
+    .btn { box-shadow:0 6px 18px rgba(0,0,0,.22); }
+    .btn-outline { background:rgba(10,10,10,.36); }
+    .visual-tile {
+      position:relative; overflow:hidden; min-height:205px; border-radius:4px;
+      background:linear-gradient(145deg,rgba(75,57,31,.72),rgba(13,14,16,.92));
+    }
+    .visual-tile::before {
+      content:""; position:absolute; inset:0; opacity:.34; pointer-events:none;
+      background:radial-gradient(circle at 50% 25%,rgba(245,218,158,.32),transparent 58%);
+    }
+    .visual-tile > div { position:relative; z-index:1; }
+    .visual-art { width:76px; height:76px; display:block; margin:0 auto 12px; filter:drop-shadow(0 7px 12px rgba(0,0,0,.5)); }
+    .visual-tile strong { color:#fff0c8; }
+    .nav-links { gap:clamp(8px,1.1vw,18px); }
+    .nav-links a { font-size:10px; }
+    .nav-links .nav-cta { padding:9px 11px; }
+    @media(max-width:850px) {
+      .hero { min-height:680px; background-position:center 35%; }
+      .hero-inner { padding:76px 0 82px; }
+      .nav-links a { font-size:12px; }
+    }
+    @media(max-width:560px) {
+      .hero { min-height:620px; background-position:57% center; }
+      .hero::after { inset:14px; }
+      .hero-inner { width:calc(100% - 42px); }
+      .hero-copy { font-size:14px; }
+      .story-mark { min-height:270px; }
+      .visual-tile { min-height:180px; padding:16px 10px; }
+      .visual-art { width:62px; height:62px; }
+    }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0; color: #817b72; font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
     .footer-inner a { color: var(--gold); text-decoration: none; }
@@ -486,10 +568,10 @@
       <div class="wrap">
         <div class="section-head"><div class="eyebrow">Identidad visual</div><h2>Los símbolos de Guerra de Titanes</h2><p>Una línea gráfica común para presentar el universo en la web y en la comunidad.</p><div class="rule"></div></div>
         <div class="visual-grid">
-          <div class="visual-tile"><div><strong>EMBLEMA OFICIAL</strong><span>Identidad y sello del reino</span></div></div>
-          <div class="visual-tile"><div><strong>PANTALLA DE CARGA</strong><span>Presentación del universo</span></div></div>
-          <div class="visual-tile"><div><strong>INSIGNIAS</strong><span>Rangos y reconocimientos</span></div></div>
-          <div class="visual-tile"><div><strong>ANUNCIOS</strong><span>Carteles de eventos y noticias</span></div></div>
+          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Escudo heráldico"><path d="M50 7 83 20v27c0 23-14 38-33 48C31 85 17 70 17 47V20Z" fill="#29251c" stroke="#e5bd70" stroke-width="3"/><path d="M50 18 72 27v20c0 16-9 27-22 35-13-8-22-19-22-35V27Z" fill="none" stroke="#a98342" stroke-width="2"/><path d="m50 27 5 15 15 2-12 10 4 15-12-8-12 8 4-15-12-10 15-2Z" fill="#e5bd70"/></svg><strong>EMBLEMA OFICIAL</strong><span>Identidad y sello del reino</span></div></div>
+          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Castillo medieval"><path d="M15 84V39h16V25h12v14h14V25h12v14h16v45Z" fill="#302b21" stroke="#e5bd70" stroke-width="2.5"/><path d="M39 84V63a11 11 0 0 1 22 0v21M22 48h8m40 0h8M45 18h10v7H45Z" fill="none" stroke="#f0d69e" stroke-width="2.5"/><path d="M50 5v13m-7-7h14" stroke="#e5bd70" stroke-width="2"/></svg><strong>UNIVERSO</strong><span>Fortalezas y territorios</span></div></div>
+          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Insignia de rango"><path d="M50 8 61 30l25 4-18 18 4 26-22-12-22 12 4-26-18-18 25-4Z" fill="#29251c" stroke="#e5bd70" stroke-width="3"/><circle cx="50" cy="47" r="13" fill="none" stroke="#f4dfad" stroke-width="3"/><path d="m50 36 3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#e5bd70"/></svg><strong>INSIGNIAS</strong><span>Rangos y reconocimientos</span></div></div>
+          <div class="visual-tile"><div><svg class="visual-art" viewBox="0 0 100 100" role="img" aria-label="Pergamino de anuncios"><path d="M25 13h49v68H25a9 9 0 0 1 0-18h49M25 13a9 9 0 0 0 0 18h49" fill="#d2b77e" stroke="#f4dfad" stroke-width="2.5"/><path d="M37 37h26M37 48h26M37 59h19" stroke="#5b482b" stroke-width="3" stroke-linecap="round"/><path d="M20 81h54" stroke="#e5bd70" stroke-width="3"/></svg><strong>ANUNCIOS</strong><span>Carteles y noticias</span></div></div>
         </div>
       </div>
     </section>
