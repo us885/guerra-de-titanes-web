@@ -30,11 +30,24 @@
     html { scroll-behavior: smooth; scroll-padding-top: 82px; }
     body {
       margin: 0;
-      background: var(--bg);
+      position: relative;
+      isolation: isolate;
+      background: #080809;
       color: var(--text);
       font-family: Manrope, Arial, sans-serif;
       line-height: 1.7;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(5,5,7,.70), rgba(5,5,7,.78)),
+        url("portada(1).png") center center / cover no-repeat;
+    }
+    .topbar, main, footer { position: relative; z-index: 1; }
     a { color: inherit; }
     .wrap { width: min(var(--width), calc(100% - 40px)); margin: 0 auto; }
     .topbar {
@@ -53,10 +66,7 @@
     .hero {
       min-height: 760px; display: grid; place-items: center; text-align: center;
       position: relative; overflow: hidden; isolation: isolate;
-      background-image: linear-gradient(180deg, rgba(5,5,6,.42) 0%, rgba(5,5,6,.30) 42%, rgba(5,5,6,.82) 100%), url("portada(1).png");
-      background-size: cover;
-      background-position: center 43%;
-      background-repeat: no-repeat;
+      background: linear-gradient(180deg, rgba(5,5,6,.28) 0%, rgba(5,5,6,.38) 55%, rgba(5,5,6,.66) 100%);
       border-bottom: 1px solid var(--line);
     }
     .hero::before {
@@ -83,13 +93,13 @@
     .section-head h2 { color: var(--gold-light); font-size: clamp(27px, 4vw, 39px); margin: 10px 0 13px; }
     .section-head p { color: var(--muted); margin: 0; font-size: 14px; }
     .rule { width: 58px; height: 2px; background: var(--gold); margin: 19px auto 0; }
-    .proof-strip { background: #0e0e10; border-bottom: 1px solid var(--line); }
+    .proof-strip { background: rgba(10,10,12,.56); border-bottom: 1px solid var(--line); }
     .proof-grid { display: grid; grid-template-columns: repeat(4,1fr); }
     .proof-item { text-align: center; padding: 25px 12px; border-right: 1px solid var(--line); }
     .proof-item:last-child { border-right: 0; }
     .proof-item strong { display: block; color: var(--gold-light); font: 700 19px Cinzel,Georgia,serif; letter-spacing: .06em; }
     .proof-item span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
-    .demo { background: #0d0d0f; border-block: 1px solid var(--line); }
+    .demo { background: rgba(10,10,12,.60); border-block: 1px solid var(--line); }
     .demo-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; align-items: center; }
     .demo-copy h2 { color: var(--gold-light); font-size: clamp(27px,4vw,38px); margin: 10px 0 14px; }
     .demo-copy p { color: var(--muted); font-size: 14px; }
@@ -105,7 +115,7 @@
     .chat-bubble li { padding: 7px 9px; border: 1px solid rgba(198,161,91,.2); color: #dfc78f; font-size: 11px; }
     .chat-time { display: block; text-align: right; color: #9da49d; font-size: 9px; margin-top: 9px; }
     .chat-command { margin: 14px 0 0 auto; width: fit-content; padding: 9px 13px; background: #26372d; color: #e9eee5; font-size: 11px; }
-    .story { background: #101012; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+    .story { background: rgba(10,10,12,.60); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
     .story-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center; }
     .story h2 { color: var(--gold-light); font-size: clamp(28px, 4vw, 40px); margin: 10px 0 18px; }
     .story p { color: var(--muted); font-size: 14px; }
@@ -118,7 +128,7 @@
     .system-number { color: var(--gold); font-size: 11px; letter-spacing: .2em; font-weight: 800; }
     .system-card h3 { color: var(--gold-light); font-size: 17px; margin: 13px 0 9px; }
     .system-card p { color: var(--muted); font-size: 12px; margin: 0; }
-    .start { background: #101012; border-block: 1px solid var(--line); }
+    .start { background: rgba(10,10,12,.60); border-block: 1px solid var(--line); }
     .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .step { padding: 27px; border: 1px solid var(--line); background: var(--panel); }
     .step-num { font-family: Cinzel, Georgia, serif; color: var(--gold); font-size: 28px; }
